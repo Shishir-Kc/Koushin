@@ -159,3 +159,13 @@ def generate_clean_path(path:str,project_name)->str:
     logger.info("generating clean path ")
     return str(path).replace(f"/{project_name}","")
 
+
+def read_github_config():
+    """
+    This function will try to find .git dir if found it will return needed data for koushin 
+
+    Returns:
+     
+    Github URL : httpsd://github.com/user/user's_project.git
+
+    """

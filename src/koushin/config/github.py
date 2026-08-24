@@ -1,3 +1,13 @@
+"""
+
+This code needs to be optimized ! some expects are need to be implemented for a proper work flow ! 
+
+current state it is buggy ! 
+
+"""
+
+
+
 import pathlib
 import os
 from koushin.logger_config import setup_logger

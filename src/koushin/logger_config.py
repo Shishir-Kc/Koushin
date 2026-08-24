@@ -1,8 +1,10 @@
 
 import logging
 from pathlib import Path
+import os
+from re import DEBUG 
 
-import os 
+DEBUG=False
 
 def setup_logger(name:str):
     # from config.config import cretate_logger_file
@@ -31,8 +33,10 @@ def setup_logger(name:str):
      file_handler = logging.FileHandler(file_path/"koushin.log")
      file_handler.setFormatter(formatter)
      logger.addHandler(file_handler)
-     stream_handler = logging.StreamHandler()
-     stream_handler.setFormatter(formatter)
-     logger.addHandler(stream_handler)
-     logger.propagate = False
+     if DEBUG:
+      stream_handler = logging.StreamHandler()
+      stream_handler.setFormatter(formatter)
+      logger.addHandler(stream_handler)
+
+    logger.propagate = False
     return logger

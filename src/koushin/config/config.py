@@ -168,4 +168,26 @@ def read_github_config():
      
     Github URL : httpsd://github.com/user/user's_project.git
 
-    """
+    """ 
+    git_path = Path.cwd() / ".git"
+    parser = configparser.ConfigParser()
+    if not Path.exists(git_path):
+        logger.error(".git path doesnot exists")
+        return
+    logger.info("found .git path")
+    try:
+        logger.info("reading .git ")
+        parser.read(f"{git_path}/config")
+        url = parser['remote "origin"']["url"] 
+    except FileNotFoundError:
+        logger.error(".git file not found")
+        return
+    except KeyError:
+        logger.error("unnable to find remote origin")
+        return
+
+
+    print(url)
+
+read_github_config()
+

@@ -4,7 +4,7 @@ from pathlib import Path
 import os
 from re import DEBUG 
 
-DEBUG=False
+DEBUG=True
 
 def setup_logger(name:str):
     # from config.config import cretate_logger_file

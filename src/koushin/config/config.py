@@ -9,7 +9,7 @@ import requests
 
 from koushin.logger_config import setup_logger
 
-logger = setup_logger(name=__name__)
+logger = setup_logger(__name__)
 
 def generate_raw_github_content(github:str):
    """  
@@ -158,6 +158,22 @@ def generate_clean_path(path:str,project_name)->str:
     """
     logger.info("generating clean path ")
     return str(path).replace(f"/{project_name}","")
+
+
+def git_path()-> bool:
+    """
+    This function will try to find .git path in the root folder from where a instance of koushin
+    is launched .
+
+    Returns:
+    bool: 
+     1) True (if found .git !) 
+     2) False (if .git is not found !)
+    """
+    current_project_path = Path.cwd()
+    theoritical_git_path = current_project_path / ".git"
+    return theoritical_git_path.exists()
+
 
 
 def read_github_config():

@@ -187,7 +187,7 @@ def read_github_config():
         return
 
 
-    print(url)
+    return url
 
-read_github_config()
+
 

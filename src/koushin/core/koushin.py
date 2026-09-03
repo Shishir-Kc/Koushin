@@ -12,7 +12,6 @@ from pathlib import Path
 
 import requests
 from koushin.config.config import conversion, get_config, read_config
-
 from koushin.logger_config import setup_logger
 
 logger = setup_logger(__name__)
@@ -52,10 +51,8 @@ class Updater:
         cloud_metadata = get_config()
         local_version = local_metadata.get("version","")
         cloud_version = cloud_metadata.get("version","") #type:ignore 
-        if conversion(cloud_version) > conversion(local_version):
-            return True
-        else: 
-            return False
+        return conversion(cloud_version) > conversion(local_version)
+        
     def _doownload(self):
         logger.info("Downloading new version")
         """

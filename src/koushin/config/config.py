@@ -15,7 +15,7 @@ def generate_raw_github_content(github:str):
    """  
         This fucntion will generate raw github content for config.koushin
    """
-   koushin_path = f"{github.replace("github","raw.githubusercontent")}/refs/heads/main/config.koushin"
+   koushin_path = f"{github.replace('github','raw.githubusercontent')}/refs/heads/main/config.koushin"
    logger.info("generating koushin_path")
    return koushin_path
 
@@ -55,7 +55,7 @@ install-path = {install_path}
     try:
      with open(f"{path}/config.koushin","w")as file:
         file.write(TEMPLATE)        
-    except Exception as e:
+    except OSError as e:
         logger.error(e)
 def read_config():
     """
@@ -78,7 +78,7 @@ def read_config():
     logger.info("reading config.koushin")
     try:
      config.read(f"{Path.cwd()}/config.koushin")
-    except  Exception as e:
+    except  configparser.Error as e:
         logger.error(f"Could`nt find config.koushin{e}")
     return {
         "github":config["github"]["repo"],
@@ -99,7 +99,7 @@ def add_install_path(path):
     try:
      with open(f"{Path.cwd()}/config.koushin","w") as configfile:
         config.write(configfile)
-    except Exception as e:
+    except configparser.Error as e:
         logger.error(e)
 
 def get_config():
@@ -132,7 +132,7 @@ def get_config():
              "project_name": config["project"]["name"]   
            }
 
-    except Exception as e:
+    except requests.exceptions as e:
         logger.error(e)
 
 def conversion(v):

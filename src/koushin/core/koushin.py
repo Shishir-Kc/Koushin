@@ -36,7 +36,7 @@ class Updater:
          return {
             "current_version":project_metadata.get("version","")
         }
-        except Exception as e:
+        except OSError as e:
             logger.error(e)
             return {}
 
@@ -101,7 +101,7 @@ class Updater:
         if self.check_update():
             try:
                 self._doownload()
-            except Exception as e:
+            except requests.exceptions as e:
                 return {
                     "error":e
 

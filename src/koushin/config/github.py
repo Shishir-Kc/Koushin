@@ -1,22 +1,20 @@
 """
 
-This code needs to be optimized ! some expects are need to be implemented for a proper work flow ! 
+This code needs to be optimized ! some expects are need to be implemented for a proper work flow !
 
-current state it is buggy ! 
+current state it is buggy !
 
 """
 
-
-
-import pathlib
 import os
-from koushin.logger_config import setup_logger
+import pathlib
 import time
+
+from koushin.logger_config import setup_logger
 
 start = time.perf_counter()
 
 index_path = pathlib.Path(__file__).resolve().parent
-print(index_path)
 logger = setup_logger(name=__name__)
 
 
@@ -79,9 +77,3 @@ def get_remote_url():
         logger.error("File isn't valid text in this encoding")
     except OSError as e:
         logger.error(f"Some other OS-level error: {e}")
-
-
-print(get_remote_url())
-end = time.perf_counter()
-elapsed = end - start
-print(f"Elapsed: {elapsed:.6f} seconds")

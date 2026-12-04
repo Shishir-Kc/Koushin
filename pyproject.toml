@@ -17,3 +17,7 @@ members = [
 
 [project.scripts]
 koushin = "koushin.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

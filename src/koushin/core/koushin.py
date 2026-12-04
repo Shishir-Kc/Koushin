@@ -1,6 +1,6 @@
 """
 This file will have logic for the following :
-check current version , and update 
+check current version , and update
 
 """
 
@@ -11,49 +11,49 @@ import zipfile
 from pathlib import Path
 
 import requests
+from errors import MainBrachMissing
 
 from koushin.config.config import conversion, get_config, read_config
 from koushin.logger_config import setup_logger
 
 logger = setup_logger(__name__)
 
+
 class Updater:
     def __init__(self) -> None:
         pass
-    
+
     def check_verison(self):
-        """ 
-            This method will check the version of current project 
+        """
+        This method will check the version of current project
 
-            Returns: (eg)
+        Returns: (eg)
 
-            {
-            'current_version':'0.0.1'
-            }
+        {
+        'current_version':'0.0.1'
+        }
 
         """
         try:
-         project_metadata= read_config()
-         return {
-            "current_version":project_metadata.get("version","")
-        }
+            project_metadata = read_config()
+            return {"current_version": project_metadata.get("version", "")}
         except OSError as e:
             logger.error(e)
             return {}
 
-    def check_update(self)->bool:
+    def check_update(self) -> bool:
         """
-            This method will check for an update
-            if there is an update then it will return True else False
+        This method will check for an update
+        if there is an update then it will return True else False
 
         """
         logger.info("Checking update")
         local_metadata = read_config()
         cloud_metadata = get_config()
-        local_version = local_metadata.get("version","")
-        cloud_version = cloud_metadata.get("version","") #type:ignore 
+        local_version = local_metadata.get("version", "")
+        cloud_version = cloud_metadata.get("version", "")  # type:ignore
         return conversion(cloud_version) > conversion(local_version)
-        
+
     def _doownload(self):
         logger.info("Downloading new version")
         """
@@ -74,13 +74,13 @@ class Updater:
         """
         local_metadata = read_config()
         repo_url = local_metadata.get("github")
-        loacl_installation_path = Path.home() / local_metadata.get("install_path") #type:ignore
-        owner, repo = repo_url.strip("/").split("/")[-2:] #type:ignore
+        loacl_installation_path = Path.home() / local_metadata.get("install_path")  # type:ignore
+        owner, repo = repo_url.strip("/").split("/")[-2:]  # type:ignore
         zip_url = f"https://github.com/{owner}/{repo}/archive/refs/heads/main.zip"
         temp_dir = Path.home() / ".cache/koushin"
         response = requests.get(zip_url)
         if response.status_code != 200:
-            raise Exception("Could not find the main branch")
+            raise MainBrachMissing("Could not find the main branch")
 
         with zipfile.ZipFile(io.BytesIO(response.content)) as z:
             z.extractall(temp_dir)
@@ -90,24 +90,19 @@ class Updater:
             logger.info("removing old version ")
 
         content = temp_dir / f"{repo}-main"
-        shutil.copytree(content,loacl_installation_path,symlinks=False)
+        shutil.copytree(content, loacl_installation_path, symlinks=False)
         logger.info("removing .cache ")
         shutil.rmtree(temp_dir)
-        subprocess.run(['uv', 'sync'], cwd=loacl_installation_path, check=True)
+        subprocess.run(["uv", "sync"], cwd=loacl_installation_path, check=True)
 
     def update(self):
         """
-            This method will update the projetc to the latest available version 
+        This method will update the projetc to the latest available version
         """
         if self.check_update():
             try:
                 self._doownload()
             except requests.exceptions as e:
-                return {
-                    "error":e
-
-                }
+                return {"error": e}
         else:
-            return{
-                "status":False
-            }
+            return {"status": False}

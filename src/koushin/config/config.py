@@ -182,7 +182,8 @@ def read_github_config():
 
     Returns:
      
-    Github URL : httpsd://github.com/user/user's_project.git
+    Github URL : https://github.com/user/user's_project.git
+   
 
     """ 
     git_path = Path.cwd() / ".git"
